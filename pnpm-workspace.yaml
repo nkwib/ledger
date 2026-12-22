@@ -1,0 +1,4 @@
+# docs-site is a separate project (own lockfile, file:.. self-link); keep it out of
+# the root workspace so pnpm 12 under -r (as Dependabot runs it) can lock the root.
+packages:
+  - "!docs-site"
