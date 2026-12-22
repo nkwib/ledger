@@ -13,17 +13,20 @@
     "@nkwib/ledger": "file:.."
   },
   "devDependencies": {
-    "@fontsource/inter": "^5.2.8",
-    "@fontsource/jetbrains-mono": "^5.2.8",
-    "@playwright/test": "^1.61.1",
-    "@sveltejs/adapter-static": "^3.0.0",
-    "@sveltejs/kit": "^2.0.0",
-    "@sveltejs/vite-plugin-svelte": "^4.0.0",
-    "mdsvex": "^0.12.0",
-    "mermaid": "^11.4.0",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@playwright/test": "^1.66.1",
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.5.3",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "mdsvex": "^0.12.8",
+    "mermaid": "^11.17.2",
     "prismjs": "^1.30.0",
-    "remark-gfm": "^4.0.0",
-    "svelte": "^5.0.0",
-    "vite": "^5.0.0"
+    "remark-gfm": "^4.0.1",
+    "svelte": "^5.63.0",
+    "vite": "^8.4.5"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
   }
 }

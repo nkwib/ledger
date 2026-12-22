@@ -1,5 +1,5 @@
 <script>
-  import { encodeMermaid } from '$lib/mermaid.js';
+  import { encodeMermaid } from '#lib/mermaid.js';
 
   /** @type {{ code: string, caption?: string }} */
   let { code, caption = '' } = $props();

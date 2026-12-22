@@ -1,16 +1,18 @@
 <script>
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { afterNavigate } from '$app/navigation';
-  import Sidebar from '$lib/components/Sidebar.svelte';
-  import PrevNext from '$lib/components/PrevNext.svelte';
-  import { sections, prevNext } from '$lib/nav.js';
+  import Sidebar from '#lib/components/Sidebar.svelte';
+  import PrevNext from '#lib/components/PrevNext.svelte';
+  import { sections, prevNext } from '#lib/nav.js';
 
   let { children } = $props();
 
   let drawerOpen = $state(false);
-  const pn = $derived(prevNext($page.url.pathname));
+  const pn = $derived(prevNext(page.url.pathname));
 
-  afterNavigate(() => {
+  afterNavigate(({ shallow, type }) => {
+    if (shallow && type === 'goto') return;
+
     drawerOpen = false;
   });
 </script>
@@ -22,21 +24,43 @@
       class="drawer-toggle"
       aria-expanded={drawerOpen}
       aria-controls="docs-nav"
-      onclick={() => (drawerOpen = !drawerOpen)}
+      onclick={() => drawerOpen = !drawerOpen}
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M4 7h16M4 12h16M4 17h16"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        ></path>
       </svg>
       Documentation menu
     </button>
   </div>
 
   {#if drawerOpen}
-    <button class="scrim" aria-label="Close menu" onclick={() => (drawerOpen = false)}></button>
+    <button
+      class="scrim"
+      aria-label="Close menu"
+      onclick={() => drawerOpen = false}
+    ></button>
   {/if}
 
-  <aside id="docs-nav" class="sidebar" class:open={drawerOpen}>
-    <Sidebar {sections} onnavigate={() => (drawerOpen = false)} />
+  <aside
+    id="docs-nav"
+    class="sidebar"
+    class:open={drawerOpen}
+  >
+    <Sidebar
+      sections={sections}
+      onnavigate={() => drawerOpen = false}
+    />
   </aside>
 
   <article class="docs-article">
