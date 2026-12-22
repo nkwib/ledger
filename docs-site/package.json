@@ -20,7 +20,7 @@
     "@sveltejs/kit": "^3.5.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "mdsvex": "^0.12.8",
-    "mermaid": "^11.17.2",
+    "mermaid": "^13.0.0",
     "prismjs": "^1.30.0",
     "remark-gfm": "^4.0.1",
     "svelte": "^5.63.0",
