@@ -10,9 +10,9 @@
 
   import { onMount } from 'svelte';
   import { afterNavigate } from '$app/navigation';
-  import Header from '$lib/components/Header.svelte';
-  import Footer from '$lib/components/Footer.svelte';
-  import { renderMermaid } from '$lib/mermaid.js';
+  import Header from '#lib/components/Header.svelte';
+  import Footer from '#lib/components/Footer.svelte';
+  import { renderMermaid } from '#lib/mermaid.js';
 
   let { children } = $props();
 
@@ -24,7 +24,9 @@
   });
 
   // Re-hydrate diagrams after client-side navigation into a page that has them.
-  afterNavigate(() => {
+  afterNavigate(({ shallow, type }) => {
+    if (shallow && type === 'goto') return;
+
     renderMermaid();
   });
 </script>

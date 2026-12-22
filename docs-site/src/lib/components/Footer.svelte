@@ -1,5 +1,5 @@
 <script>
-  import { GITHUB_URL, NPM_URL, NPM_PUBLISHED } from '$lib/site.js';
+  import { GITHUB_URL, NPM_URL, NPM_PUBLISHED } from '#lib/site.js';
   const year = new Date().getFullYear();
 </script>
 

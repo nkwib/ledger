@@ -1,11 +1,11 @@
 <script>
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
 
   /** @type {{ sections: { label: string, items: { href: string, label: string }[] }[], onnavigate?: () => void }} */
   let { sections, onnavigate } = $props();
 
   function isActive(href) {
-    const pathname = $page.url.pathname;
+    const pathname = page.url.pathname;
     return pathname === href || pathname.startsWith(href + '/');
   }
 </script>

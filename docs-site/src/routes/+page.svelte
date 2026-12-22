@@ -1,6 +1,6 @@
 <script>
-  import Mermaid from '$lib/components/Mermaid.svelte';
-  import { GITHUB_URL } from '$lib/site.js';
+  import Mermaid from '#lib/components/Mermaid.svelte';
+  import { GITHUB_URL } from '#lib/site.js';
 
   const diagram = `flowchart LR
   subgraph DA["Device A (offline)"]

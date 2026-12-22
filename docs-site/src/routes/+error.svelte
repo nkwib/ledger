@@ -1,18 +1,20 @@
 <script>
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
 </script>
 
-<svelte:head>
-  <title>{$page.status} · @nkwib/ledger</title>
-</svelte:head>
+<svelte:head><title>{page.status} · @nkwib/ledger</title></svelte:head>
 
 <section class="err">
-  <div class="code">{$page.status}</div>
-  <h1>{$page.status === 404 ? 'Page not found' : 'Something went wrong'}</h1>
+  <div class="code">{page.status}</div>
+
+  <h1>
+    {page.status === 404 ? 'Page not found' : 'Something went wrong'}
+  </h1>
+
   <p>
-    {$page.status === 404
+    {page.status === 404
       ? 'That page has no signed entry in this chain.'
-      : $page.error?.message || 'An unexpected error occurred.'}
+      : page.error?.message || 'An unexpected error occurred.'}
   </p>
   <div class="actions">
     <a class="btn primary" href="/">Home</a>
